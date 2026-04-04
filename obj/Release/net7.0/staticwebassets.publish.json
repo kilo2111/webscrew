@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "Hash": "ujyKYVhVwpOMDBqWN8TK8CTJeGDTn9dJQyl+DmeUMQ4=",
+  "Source": "ScrewDashboard",
+  "BasePath": "_content/ScrewDashboard",
+  "Mode": "Default",
+  "ManifestType": "Publish",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "ScrewDashboard\\wwwroot",
+      "Source": "ScrewDashboard",
+      "ContentRoot": "D:\\01. PRJ Vidic\\Tool\\CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\wwwroot\\",
+      "BasePath": "_content/ScrewDashboard",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "D:\\01. PRJ Vidic\\Tool\\CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\wwwroot\\css\\site.css",
+      "SourceId": "ScrewDashboard",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\01. PRJ Vidic\\Tool\\CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\wwwroot\\",
+      "BasePath": "_content/ScrewDashboard",
+      "RelativePath": "css/site.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\site.css"
+    },
+    {
+      "Identity": "D:\\01. PRJ Vidic\\Tool\\CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\wwwroot\\js\\app.js",
+      "SourceId": "ScrewDashboard",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\01. PRJ Vidic\\Tool\\CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\wwwroot\\",
+      "BasePath": "_content/ScrewDashboard",
+      "RelativePath": "js/app.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\app.js"
+    }
+  ]
+}

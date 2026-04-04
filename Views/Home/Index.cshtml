@@ -1,0 +1,441 @@
+@{
+    ViewData["Title"] = "Screw Dashboard V8";
+}
+
+<!-- ==================== FILTER SECTION ==================== -->
+<div class="card shadow-sm mb-3">
+    <div class="card-body py-3">
+        <!-- Row 1: PN, Station, DateFrom, DateTo, Keyword, Search, Clear -->
+        <div class="row g-2 align-items-end">
+            <div class="col-lg-2 col-md-4">
+                <div class="filter-label"><i class="bi bi-box-seam me-1"></i>PN (Part Number)</div>
+                <select id="selectPN" class="form-select" style="width:100%">
+                    <option value="">-- Select PN --</option>
+                </select>
+            </div>
+            <div class="col-lg-2 col-md-4">
+                <div class="filter-label"><i class="bi bi-hdd-rack me-1"></i>Station</div>
+                <select id="selectStation" class="form-select" style="width:100%" disabled>
+                    <option value="">-- Select Station --</option>
+                </select>
+            </div>
+            <div class="col-lg-2 col-md-4">
+                <div class="filter-label"><i class="bi bi-calendar-event me-1"></i>Date From</div>
+                <input type="text" id="dateFrom" class="form-control" placeholder="yyyy-mm-dd" autocomplete="off" />
+            </div>
+            <div class="col-lg-2 col-md-4">
+                <div class="filter-label"><i class="bi bi-calendar-check me-1"></i>Date To</div>
+                <input type="text" id="dateTo" class="form-control" placeholder="yyyy-mm-dd" autocomplete="off" />
+            </div>
+            <div class="col-lg-2 col-md-4">
+                <div class="filter-label"><i class="bi bi-fonts me-1"></i>Keyword</div>
+                <input type="text" id="keyword" class="form-control" placeholder="dut_id, Fasteningstatus, ERROR_CODE..." />
+            </div>
+            <div class="col-lg-2 col-md-4 d-flex gap-1">
+                <button id="btnSearch" class="btn btn-primary flex-fill" disabled>
+                    <i class="bi bi-search me-1"></i>Search
+                </button>
+                <button id="btnClear" class="btn btn-outline-secondary flex-fill">
+                    <i class="bi bi-x-circle me-1"></i>Clear
+                </button>
+            </div>
+        </div>
+        <!-- Row 2: AI + History + Compare + Quick Stats + Multi-Station + Export -->
+        <div class="row g-2 mt-2 d-none" id="exportRow">
+            <div class="col-12 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <!-- Left: Action Buttons -->
+                <div class="d-flex gap-2 flex-wrap">
+                    <button id="btnAiCurrent" class="btn btn-ai-current btn-sm" title="Analyze current PN+Station with AI">
+                        <i class="bi bi-robot me-1"></i>🔍 AI Current
+                    </button>
+                    <button id="btnAiAll" class="btn btn-ai-all btn-sm" title="Analyze ALL result tables with AI">
+                        <i class="bi bi-robot me-1"></i>🌐 AI All
+                    </button>
+                    <button id="btnHistory" class="btn btn-history btn-sm" title="View AI analysis history">
+                        <i class="bi bi-clock-history me-1"></i>📋 History
+                        <span class="badge bg-light text-dark ms-1" id="historyCount">0</span>
+                    </button>
+                    <button id="btnCompare" class="btn btn-compare btn-sm" title="Compare two analysis reports">
+                        <i class="bi bi-layout-split me-1"></i>⚖️ Compare
+                    </button>
+                    <div class="vr mx-1 d-none d-md-block" style="opacity:0.3;"></div>
+                    <button id="btnQuickStats" class="btn btn-quickstats btn-sm" title="Quick statistics overview">
+                        <i class="bi bi-speedometer2 me-1"></i>📈 Quick Stats
+                    </button>
+                    <button id="btnMultiStation" class="btn btn-multistation btn-sm" title="Compare all stations for current PN">
+                        <i class="bi bi-diagram-3 me-1"></i>🔀 Multi-Station
+                    </button>
+                </div>
+                <!-- Right: Export Buttons -->
+                <div class="d-flex gap-1">
+                    <button id="btnExportCsv" class="btn btn-export btn-sm">
+                        <i class="bi bi-filetype-csv me-1"></i>CSV
+                    </button>
+                    <button id="btnExportExcel" class="btn btn-export btn-sm ms-1">
+                        <i class="bi bi-file-earmark-excel me-1"></i>Excel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== LOADING SPINNER ==================== -->
+<div id="loadingSpinner" class="text-center py-5 d-none">
+    <div class="spinner-border text-primary" role="status" style="width:3rem;height:3rem;">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2 text-muted">Loading data...</p>
+</div>
+
+<!-- ==================== RESULTS SECTION ==================== -->
+<div id="resultsSection" class="d-none">
+
+    <!-- Summary Cards -->
+    <div class="row g-3 mb-3">
+        <div class="col-md-3 col-6">
+            <div class="card border-start border-primary border-4 shadow-sm h-100">
+                <div class="card-body text-center py-2">
+                    <div class="text-muted small">Total Records</div>
+                    <div class="fs-3 fw-bold text-primary" id="statTotal">-</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card border-start border-success border-4 shadow-sm h-100">
+                <div class="card-body text-center py-2">
+                    <div class="text-muted small">OK Count</div>
+                    <div class="fs-3 fw-bold text-success" id="statOK">-</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card border-start border-danger border-4 shadow-sm h-100">
+                <div class="card-body text-center py-2">
+                    <div class="text-muted small">NG Count</div>
+                    <div class="fs-3 fw-bold text-danger" id="statNG">-</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card border-start border-warning border-4 shadow-sm h-100">
+                <div class="card-body text-center py-2">
+                    <div class="text-muted small">NG Rate</div>
+                    <div class="fs-3 fw-bold text-warning" id="statNGRate">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="card shadow-sm mb-3">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+            <span>
+                <i class="bi bi-table me-1"></i>Data: <strong id="tableName" class="text-primary"></strong>
+            </span>
+            <span class="badge bg-success rounded-pill fs-6" id="recordCount"></span>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive" style="max-height: 450px; overflow-y: auto;">
+                <table class="table table-striped table-hover table-bordered table-sm mb-0" id="dataTable">
+                    <thead class="table-dark sticky-top" id="tableHead"></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-white d-flex justify-content-between align-items-center py-2">
+            <small class="text-muted" id="pageInfo"></small>
+            <nav>
+                <ul class="pagination pagination-sm mb-0" id="pagination"></ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ==================== AI ANALYSIS SECTION ==================== -->
+    <div id="aiSection" class="d-none">
+        <!-- AI Loading -->
+        <div id="aiLoading" class="card shadow-sm mb-3 d-none ai-loading-card">
+            <div class="card-body text-center py-5">
+                <div class="bouncing-dots mb-3">
+                    <span class="dot dot-1"></span>
+                    <span class="dot dot-2"></span>
+                    <span class="dot dot-3"></span>
+                </div>
+                <h5 class="mt-3 ai-loading-title" id="aiLoadingTitle">🤖 AI is analyzing your data...</h5>
+                <p class="ai-loading-subtitle" id="aiLoadingSubtitle">Please wait, this may take a moment...</p>
+                <div class="ai-timer mt-2" id="aiTimer">
+                    <i class="bi bi-stopwatch me-1"></i><span id="aiElapsed">0s</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Report Result -->
+        <div id="aiReport" class="card shadow-sm mb-3 d-none">
+            <div class="card-header d-flex justify-content-between align-items-center py-2" style="background: linear-gradient(135deg, #8957e5 0%, #1f6feb 100%); color: white;">
+                <span class="fw-bold">
+                    <i class="bi bi-robot me-1"></i>🧠 AI Anomaly Analysis Report
+                </span>
+                <div class="d-flex gap-2 align-items-center">
+                    <span class="badge bg-light text-dark small" id="aiReportScope"></span>
+                    <button class="btn btn-sm btn-outline-light" id="btnCopyReport" title="Copy report">
+                        <i class="bi bi-clipboard"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-light" id="btnAiClose" title="Close report">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div id="aiReportContent" class="ai-report-body p-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== QUICK STATS SECTION ==================== -->
+    <div id="quickStatsSection" class="d-none mb-3">
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center py-2" style="background: linear-gradient(135deg, #0dcaf0 0%, #6610f2 100%); color: white;">
+                <span class="fw-bold"><i class="bi bi-speedometer2 me-1"></i>📈 Quick Statistics Overview</span>
+                <button class="btn btn-sm btn-outline-light" id="btnCloseQuickStats"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="card-body" id="quickStatsContent">
+                <div class="text-center py-3">
+                    <div class="spinner-border spinner-border-sm text-primary"></div> Loading...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MULTI-STATION SECTION ==================== -->
+    <div id="multiStationSection" class="d-none mb-3">
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center py-2" style="background: linear-gradient(135deg, #d63384 0%, #6f42c1 100%); color: white;">
+                <span class="fw-bold"><i class="bi bi-diagram-3 me-1"></i>🔀 Multi-Station Comparison</span>
+                <button class="btn btn-sm btn-outline-light" id="btnCloseMultiStation"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="card-body" id="multiStationContent">
+                <div class="text-center py-3">
+                    <div class="spinner-border spinner-border-sm text-primary"></div> Loading...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="card shadow-sm mb-3">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2 py-2">
+            <span class="fw-semibold"><i class="bi bi-bar-chart-line me-1"></i>Charts & Analytics</span>
+            <div class="btn-group btn-group-sm" role="group" id="chartTabs">
+                <button type="button" class="btn btn-outline-primary active" data-chart="ngRate">
+                    <i class="bi bi-pie-chart me-1"></i>Result
+                </button>
+                <button type="button" class="btn btn-outline-primary" data-chart="dailyNg">
+                    <i class="bi bi-bar-chart me-1"></i>Daily Count
+                </button>
+                <button type="button" class="btn btn-outline-primary" data-chart="topErrors">
+                    <i class="bi bi-exclamation-triangle me-1"></i>Top Errors
+                </button>
+                <button type="button" class="btn btn-outline-primary" data-chart="ngDuration">
+                    <i class="bi bi-clock-history me-1"></i>NG Duration
+                </button>
+                <button type="button" class="btn btn-outline-primary" data-chart="hourlyTrend">
+                    <i class="bi bi-graph-up me-1"></i>Hourly Trend
+                </button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="chartDateFilterRow" class="mb-3 d-none">
+                <div class="row g-2 align-items-center">
+                    <div class="col-auto">
+                        <label class="form-label mb-0 fw-semibold small">
+                            <i class="bi bi-calendar3 me-1"></i>Filter by Date:
+                        </label>
+                    </div>
+                    <div class="col-auto">
+                        <select id="chartDateSelect" class="form-select form-select-sm" style="min-width:180px;">
+                            <option value="">All Dates</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-container" style="position:relative; height:400px;">
+                <canvas id="mainChart"></canvas>
+            </div>
+            <div id="noChartData" class="text-center py-5 d-none">
+                <i class="bi bi-bar-chart text-muted" style="font-size:3rem;"></i>
+                <p class="text-muted mt-2">No chart data available.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== INITIAL STATE ==================== -->
+<div id="initialState" class="text-center py-5">
+    <i class="bi bi-search text-muted" style="font-size:4rem;"></i>
+    <h4 class="text-muted mt-3">Select PN and Station to view data</h4>
+    <p class="text-muted">Choose a Part Number and Station from the dropdowns above, then click Search.</p>
+</div>
+
+<!-- ==================== HISTORY MODAL ==================== -->
+<div class="modal fade" id="historyModal" tabindex="-1" aria-labelledby="historyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, #238636 0%, #1f6feb 100%); color: white;">
+                <h5 class="modal-title" id="historyModalLabel">
+                    <i class="bi bi-clock-history me-2"></i>📋 AI Analysis History
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <!-- History Toolbar -->
+                <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div class="d-flex gap-2 align-items-center">
+                        <input type="text" id="historySearch" class="form-control form-control-sm" placeholder="🔍 Search history..." style="width:250px;" />
+                        <select id="historyFilter" class="form-select form-select-sm" style="width:150px;">
+                            <option value="all">All</option>
+                            <option value="current">Single Table</option>
+                            <option value="all_tables">All Tables</option>
+                        </select>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button id="btnHistoryExport" class="btn btn-sm btn-outline-success" title="Export history">
+                            <i class="bi bi-download me-1"></i>Export
+                        </button>
+                        <button id="btnHistoryClearAll" class="btn btn-sm btn-outline-danger" title="Clear all history">
+                            <i class="bi bi-trash me-1"></i>Clear All
+                        </button>
+                    </div>
+                </div>
+                <!-- History List -->
+                <div id="historyList" class="p-3">
+                    <div class="text-center text-muted py-5">
+                        <i class="bi bi-inbox" style="font-size:3rem;"></i>
+                        <p class="mt-2">No analysis history yet.<br>Run an AI analysis to see results here.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <span class="text-muted small me-auto" id="historyStats">0 records</span>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== COMPARE MODAL ==================== -->
+<div class="modal fade" id="compareModal" tabindex="-1" aria-labelledby="compareModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, #8957e5 0%, #f0883e 100%); color: white;">
+                <h5 class="modal-title" id="compareModalLabel">
+                    <i class="bi bi-layout-split me-2"></i>⚖️ Compare Analysis Reports
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Compare Selectors -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-primary">
+                            <i class="bi bi-file-earmark-text me-1"></i>Report A (Left)
+                        </label>
+                        <select id="compareSelectA" class="form-select form-select-sm">
+                            <option value="">-- Select Report A --</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-danger">
+                            <i class="bi bi-file-earmark-text me-1"></i>Report B (Right)
+                        </label>
+                        <select id="compareSelectB" class="form-select form-select-sm">
+                            <option value="">-- Select Report B --</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Compare Content -->
+                <div class="row g-3" id="compareContent">
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header bg-primary text-white py-2">
+                                <strong id="compareHeaderA">Report A</strong>
+                            </div>
+                            <div class="card-body ai-report-body p-3" id="compareBodyA" style="max-height:500px; overflow-y:auto;">
+                                <div class="text-center text-muted py-5">
+                                    <i class="bi bi-arrow-up" style="font-size:2rem;"></i>
+                                    <p class="mt-2">Select Report A above</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header bg-danger text-white py-2">
+                                <strong id="compareHeaderB">Report B</strong>
+                            </div>
+                            <div class="card-body ai-report-body p-3" id="compareBodyB" style="max-height:500px; overflow-y:auto;">
+                                <div class="text-center text-muted py-5">
+                                    <i class="bi bi-arrow-up" style="font-size:2rem;"></i>
+                                    <p class="mt-2">Select Report B above</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MULTI-STATION MODAL ==================== -->
+<div class="modal fade" id="multiStationModal" tabindex="-1" aria-labelledby="multiStationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, #d63384 0%, #6f42c1 100%); color: white;">
+                <h5 class="modal-title" id="multiStationModalLabel">
+                    <i class="bi bi-diagram-3 me-2"></i>🔀 Multi-Station Comparison
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="multiStationModalBody">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary"></div>
+                    <p class="mt-2 text-muted">Loading station data...</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ====================SN parse ==================== -->
+<div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="detailModalLabel">
+                    <i class="bi bi-search me-2"></i>Chi tiết kết quả: <span id="detailSN" class="badge bg-primary"></span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover table-bordered mb-0" id="tableDetailResult">
+                        <thead class="table-light sticky-top">
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer bg-light">
+                <span class="text-muted small me-auto" id="detailTimeInfo"></span>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
