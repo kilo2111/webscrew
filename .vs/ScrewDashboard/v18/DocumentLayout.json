@@ -1,0 +1,88 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\01. PRJ Vidic\\Tool\\11. CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{420CFFFB-2237-4338-B073-527BEEE34A5F}|ScrewDashboard.csproj|d:\\01. prj vidic\\tool\\11. checkscrew dashboard\\web\\screwdashboard_v8_darkmode_features\\services\\databaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{420CFFFB-2237-4338-B073-527BEEE34A5F}|ScrewDashboard.csproj|solutionrelative:services\\databaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{420CFFFB-2237-4338-B073-527BEEE34A5F}|ScrewDashboard.csproj|d:\\01. prj vidic\\tool\\11. checkscrew dashboard\\web\\screwdashboard_v8_darkmode_features\\controllers\\apicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{420CFFFB-2237-4338-B073-527BEEE34A5F}|ScrewDashboard.csproj|solutionrelative:controllers\\apicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{420CFFFB-2237-4338-B073-527BEEE34A5F}|ScrewDashboard.csproj|d:\\01. prj vidic\\tool\\11. checkscrew dashboard\\web\\screwdashboard_v8_darkmode_features\\wwwroot\\js\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|",
+      "RelativeMoniker": "D:0:0:{420CFFFB-2237-4338-B073-527BEEE34A5F}|ScrewDashboard.csproj|solutionrelative:wwwroot\\js\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{420CFFFB-2237-4338-B073-527BEEE34A5F}|ScrewDashboard.csproj|d:\\01. prj vidic\\tool\\11. checkscrew dashboard\\web\\screwdashboard_v8_darkmode_features\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{420CFFFB-2237-4338-B073-527BEEE34A5F}|ScrewDashboard.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ApiController.cs",
+              "DocumentMoniker": "D:\\01. PRJ Vidic\\Tool\\11. CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\Controllers\\ApiController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ApiController.cs",
+              "ToolTip": "D:\\01. PRJ Vidic\\Tool\\11. CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\Controllers\\ApiController.cs",
+              "RelativeToolTip": "Controllers\\ApiController.cs",
+              "ViewState": "AgIAAIgAAAAAAAAAAAAwwKQAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T09:06:52.699Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "app.js",
+              "DocumentMoniker": "D:\\01. PRJ Vidic\\Tool\\11. CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\wwwroot\\js\\app.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\app.js",
+              "ToolTip": "D:\\01. PRJ Vidic\\Tool\\11. CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\wwwroot\\js\\app.js",
+              "RelativeToolTip": "wwwroot\\js\\app.js",
+              "ViewState": "AgIAAB4AAAAAAAAAAADgv3AAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-06T03:03:57.357Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DatabaseService.cs",
+              "DocumentMoniker": "D:\\01. PRJ Vidic\\Tool\\11. CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\Services\\DatabaseService.cs",
+              "RelativeDocumentMoniker": "Services\\DatabaseService.cs",
+              "ToolTip": "D:\\01. PRJ Vidic\\Tool\\11. CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\Services\\DatabaseService.cs*",
+              "RelativeToolTip": "Services\\DatabaseService.cs*",
+              "ViewState": "AgIAAE0BAAAAAAAAAAAYwIUBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-06T01:58:44.28Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\01. PRJ Vidic\\Tool\\11. CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\01. PRJ Vidic\\Tool\\11. CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAiwB8AAABgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-06T01:58:44.289Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 // ============================================================
 // Screw Dashboard V8 - Frontend Logic
-// Features: Dark Mode, AI History, Compare, Quick Stats, Multi-Station
+// Features: Dark Mode, AI History, Compare, Quick Stats, Multi-Eqpid
 // ============================================================
 
 var stationsByPn = {};
 var currentPN = '';
-var currentStation = '';
+var currentEqpid = '';
 var currentPage = 1;
 var mainChart = null;
 var currentChartType = 'ngRate';
@@ -98,7 +98,7 @@ function updateChartTheme(theme) {
     var colors = getChartColors();
     Chart.defaults.color = colors.textColor;
     Chart.defaults.borderColor = colors.gridColor;
-    if (mainChart && currentPN && currentStation) {
+    if (mainChart && currentPN && currentEqpid) {
         loadChart();
     }
 }
@@ -111,7 +111,7 @@ function getDateTo() { return $('#dateTo').val() || ''; }
 function getKeyword() { return $('#keyword').val() || ''; }
 
 function getFilterParams() {
-    var params = { pn: currentPN, station: currentStation };
+    var params = { pn: currentPN, station: currentEqpid };
     var df = getDateFrom(); if (df) params.dateFrom = df;
     var dt = getDateTo(); if (dt) params.dateTo = dt;
     var kw = getKeyword(); if (kw) params.keyword = kw;
@@ -119,7 +119,7 @@ function getFilterParams() {
 }
 
 function getChartFilterParams() {
-    var params = { pn: currentPN, station: currentStation };
+    var params = { pn: currentPN, station: currentEqpid };
     var df = getDateFrom(); if (df) params.dateFrom = df;
     var dt = getDateTo(); if (dt) params.dateTo = dt;
     return params;
@@ -141,7 +141,7 @@ $(document).ready(function () {
 
 function initSelect2() {
     $('#selectPN').select2({ theme: 'bootstrap-5', placeholder: '-- Select PN --', allowClear: true, width: '100%' });
-    $('#selectStation').select2({ theme: 'bootstrap-5', placeholder: '-- Select Station --', allowClear: true, width: '100%' });
+    $('#selectStation').select2({ theme: 'bootstrap-5', placeholder: '-- Select Eqpid --', allowClear: true, width: '100%' });
 }
 
 function initDatePickers() {
@@ -152,14 +152,14 @@ function initDatePickers() {
 function bindEvents() {
     // PN changed
     $('#selectPN').on('change', function () { updateStationDropdown($(this).val()); });
-    // Station changed
+    // Eqpid changed
     $('#selectStation').on('change', function () { $('#btnSearch').prop('disabled', !$(this).val()); });
     // Search
     $('#btnSearch').on('click', function () {
         currentPN = $('#selectPN').val();
         $('#aiReport').addClass('d-none'); $('#aiSection').addClass('d-none');
-        currentStation = $('#selectStation').val();
-        if (!currentPN || !currentStation) return;
+        currentEqpid = $('#selectStation').val();
+        if (!currentPN || !currentEqpid) return;
         currentPage = 1;
         dailyNgCache = null;
         loadData();
@@ -231,7 +231,7 @@ function bindEvents() {
     // Quick Stats
     $('#btnQuickStats').on('click', function () { loadQuickStats(); });
     $('#btnCloseQuickStats').on('click', function () { $('#quickStatsSection').addClass('d-none'); });
-    // Multi-Station
+    // Multi-Eqpid
     $('#btnMultiStation').on('click', function () { loadMultiStation(); });
     $('#btnCloseMultiStation').on('click', function () { $('#multiStationSection').addClass('d-none'); });
 
@@ -253,7 +253,7 @@ function exportData(type) {
     var link = document.createElement('a');
     link.href = url;
     var ext = (type === 'excel') ? 'xls' : 'csv';
-    link.download = currentPN + '_' + currentStation + '_result.' + ext;
+    link.download = currentPN + '_' + currentEqpid + '_result.' + ext;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -281,7 +281,7 @@ function loadFilters() {
 
 function updateStationDropdown(pn) {
     var $station = $('#selectStation');
-    $station.empty().append('<option value="">-- Select Station --</option>');
+    $station.empty().append('<option value="">-- Select Eqpid --</option>');
     if (pn && stationsByPn[pn]) {
         stationsByPn[pn].forEach(function (s) { $station.append($('<option>').val(s).text(s)); });
         $station.prop('disabled', false);
@@ -319,7 +319,7 @@ function loadData() {
         loadChart();
 
         $('#resultsSection').removeClass('d-none');
-        $('#exportRow').removeClass('d-none');
+       // $('#exportRow').removeClass('d-none');
         showLoading(false);
     }).fail(function (xhr) {
         showLoading(false);
@@ -736,10 +736,10 @@ function runAiAnalysis(mode) {
 
     var url, payload, scopeLabel;
     if (mode === 'current') {
-        if (!currentPN || !currentStation) { showToast('⚠️ Select PN and Station first', 'warning'); return; }
+        if (!currentPN || !currentEqpid) { showToast('⚠️ Select PN and Eqpid first', 'warning'); return; }
         url = '/api/ai/analyze-current';
-        payload = { Pn: currentPN, Station: currentStation, DateFrom: getDateFrom() || null, DateTo: getDateTo() || null };
-        scopeLabel = currentPN + ' / ' + currentStation;
+        payload = { Pn: currentPN, Eqpid: currentEqpid, DateFrom: getDateFrom() || null, DateTo: getDateTo() || null };
+        scopeLabel = currentPN + ' / ' + currentEqpid;
     } else {
         url = '/api/ai/analyze-all';
         payload = { DateFrom: getDateFrom() || null, DateTo: getDateTo() || null };
@@ -759,7 +759,7 @@ function runAiAnalysis(mode) {
 
     $('#aiLoadingTitle').text(mode === 'current' ? '🤖 AI is analyzing your data...' : '🤖 AI is analyzing ALL tables...');
     $('#aiLoadingSubtitle').text(mode === 'current'
-        ? 'Analyzing ' + currentPN + '_' + currentStation + '_result...'
+        ? 'Analyzing ' + currentPN + '_' + currentEqpid + '_result...'
         : 'Scanning all result tables...');
 
     var startTime = Date.now();
@@ -789,10 +789,10 @@ function runAiAnalysis(mode) {
         addToHistory({
             mode: mode, scope: scopeLabel,
             pn: mode === 'current' ? currentPN : null,
-            station: mode === 'current' ? currentStation : null,
+            station: mode === 'current' ? currentEqpid : null,
             dateFrom: getDateFrom() || null, dateTo: getDateTo() || null,
             duration: timeStr, report: reportText,
-            tableName: data.tableName || (mode === 'current' ? currentPN + '_' + currentStation + '_result' : 'all_tables')
+            tableName: data.tableName || (mode === 'current' ? currentPN + '_' + currentEqpid + '_result' : 'all_tables')
         });
 
         $('html, body').animate({ scrollTop: $('#aiReport').offset().top - 80 }, 400);
@@ -985,7 +985,7 @@ function loadCompareReport(side) {
 // QUICK STATS (NEW in V8)
 // ============================================================
 function loadQuickStats() {
-    if (!currentPN || !currentStation) { showToast('⚠️ Select PN and Station first', 'warning'); return; }
+    if (!currentPN || !currentEqpid) { showToast('⚠️ Select PN and Eqpid first', 'warning'); return; }
 
     $('#quickStatsSection').removeClass('d-none');
     $('#quickStatsContent').html('<div class="text-center py-3"><div class="spinner-border spinner-border-sm text-primary"></div> Loading statistics...</div>');
@@ -1071,8 +1071,8 @@ function loadMultiStation() {
     var modal = new bootstrap.Modal(document.getElementById('multiStationModal'));
     modal.show();
 
-    $('#multiStationModalLabel').html('<i class="bi bi-diagram-3 me-2"></i>🔀 Multi-Station: <strong>' + escapeHtml(currentPN) + '</strong> (' + stations.length + ' stations)');
-    $('#multiStationModalBody').html('<div class="text-center py-5"><div class="spinner-border text-primary"></div><p class="mt-2 text-muted">Loading data for ' + stations.length + ' stations...</p></div>');
+    $('#multiStationModalLabel').html('<i class="bi bi-diagram-3 me-2"></i>🔀 Multi-Eqpid: <strong>' + escapeHtml(currentPN) + '</strong> (' + stations.length + ' eqpids)');
+    $('#multiStationModalBody').html('<div class="text-center py-5"><div class="spinner-border text-primary"></div><p class="mt-2 text-muted">Loading data for ' + stations.length + ' eqpids...</p></div>');
 
     // Load summary for each station
     var requests = stations.map(function (station) {
@@ -1099,7 +1099,7 @@ function loadMultiStation() {
         var html = '<div class="table-responsive"><table class="table table-hover table-bordered table-sm mb-0">';
         html += '<thead><tr>';
         html += '<th class="text-center">#</th>';
-        html += '<th>Station</th>';
+        html += '<th>Eqpid</th>';
         html += '<th class="text-center">Total</th>';
         html += '<th class="text-center">OK</th>';
         html += '<th class="text-center">NG</th>';
@@ -1144,7 +1144,7 @@ function loadMultiStation() {
 
         html += '<div class="mt-3 p-3 rounded" style="background:var(--bg-card-header);border:1px solid var(--border-color);">';
         html += '<div class="row text-center">';
-        html += '<div class="col-md-3"><strong class="text-primary">' + stations.length + '</strong><br><small class="text-muted">Stations</small></div>';
+        html += '<div class="col-md-3"><strong class="text-primary">' + stations.length + '</strong><br><small class="text-muted">Eqpids</small></div>';
         html += '<div class="col-md-3"><strong class="text-primary">' + totalAll.toLocaleString() + '</strong><br><small class="text-muted">Total Tests</small></div>';
         html += '<div class="col-md-3"><strong class="text-danger">' + ngAll.toLocaleString() + '</strong><br><small class="text-muted">Total NG</small></div>';
         html += '<div class="col-md-3"><strong style="color:#f0883e;">' + overallRate + '%</strong><br><small class="text-muted">Overall NG Rate</small></div>';
@@ -1169,7 +1169,7 @@ function loadSnDetail(sn, startTime) {
     var modal = new bootstrap.Modal(document.getElementById('detailModal'));
     modal.show();
 
-    $.getJSON('/api/detail', { pn: currentPN, station: currentStation, sn: sn, startTime: startTime })
+    $.getJSON('/api/detail', { pn: currentPN, station: currentEqpid, sn: sn, startTime: startTime })
         .done(function (data) {
             var cols = data.columns || [];
             var rows = data.rows || [];

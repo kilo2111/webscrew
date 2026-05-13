@@ -17,7 +17,7 @@ namespace ScrewDashboard.Controllers
         }
 
         /// <summary>
-        /// GET /api/filters - Lấy danh sách PN và Station
+        /// GET /api/filters - Lấy danh sách PN và Eqpid
         /// </summary>
         [HttpGet("filters")]
         public async Task<IActionResult> GetFilters()
@@ -49,7 +49,7 @@ namespace ScrewDashboard.Controllers
             try
             {
                 if (string.IsNullOrEmpty(pn) || string.IsNullOrEmpty(station))
-                    return BadRequest(new { error = "PN and Station are required." });
+                    return BadRequest(new { error = "PN and Eqpid are required." });
 
                 var (rows, totalCount, columns) = await _db.QueryTableAsync(pn, station, dateFrom, dateTo, keyword, page, pageSize);
                 var totalPages = (int)Math.Ceiling((double)totalCount / pageSize);
@@ -62,7 +62,7 @@ namespace ScrewDashboard.Controllers
                     totalPages,
                     currentPage = page,
                     pageSize,
-                    tableName = $"{pn}_{station}_result"
+                    tableName = $"{pn}_{station}_result_*"
                 });
             }
             catch (Exception ex)
@@ -85,7 +85,7 @@ namespace ScrewDashboard.Controllers
             try
             {
                 if (string.IsNullOrEmpty(pn) || string.IsNullOrEmpty(station))
-                    return BadRequest("PN and Station are required.");
+                    return BadRequest("PN and Eqpid are required.");
 
                 var csvBytes = await _db.ExportCsvAsync(pn, station, dateFrom, dateTo, keyword);
                 var fileName = $"{pn}_{station}_result_{DateTime.Now:yyyyMMdd_HHmmss}.csv";
@@ -110,7 +110,7 @@ namespace ScrewDashboard.Controllers
             try
             {
                 if (string.IsNullOrEmpty(pn) || string.IsNullOrEmpty(station))
-                    return BadRequest(new { error = "PN and Station are required." });
+                    return BadRequest(new { error = "PN and Eqpid are required." });
 
                 var data = await _db.GetDailyNgRateAsync(pn, station, dateFrom, dateTo);
                 return Ok(data);
@@ -135,7 +135,7 @@ namespace ScrewDashboard.Controllers
             try
             {
                 if (string.IsNullOrEmpty(pn) || string.IsNullOrEmpty(station))
-                    return BadRequest(new { error = "PN and Station are required." });
+                    return BadRequest(new { error = "PN and Eqpid are required." });
 
                 var data = await _db.GetTopNgErrorCodesAsync(pn, station, dateFrom, dateTo, date);
                 return Ok(data);
@@ -160,7 +160,7 @@ namespace ScrewDashboard.Controllers
             try
             {
                 if (string.IsNullOrEmpty(pn) || string.IsNullOrEmpty(station))
-                    return BadRequest(new { error = "PN and Station are required." });
+                    return BadRequest(new { error = "PN and Eqpid are required." });
 
                 var data = await _db.GetSummaryStatsAsync(pn, station, dateFrom, dateTo, keyword);
                 return Ok(data);
@@ -185,7 +185,7 @@ namespace ScrewDashboard.Controllers
             try
             {
                 if (string.IsNullOrEmpty(pn) || string.IsNullOrEmpty(station))
-                    return BadRequest(new { error = "PN and Station are required." });
+                    return BadRequest(new { error = "PN and Eqpid are required." });
 
                 var data = await _db.GetNgTrendByHourAsync(pn, station, dateFrom, dateTo, date);
                 return Ok(data);
@@ -234,13 +234,13 @@ namespace ScrewDashboard.Controllers
         {
             try
             {
-                if (string.IsNullOrEmpty(request.Pn) || string.IsNullOrEmpty(request.Station))
-                    return BadRequest(new { error = "PN and Station are required." });
+                if (string.IsNullOrEmpty(request.Pn) || string.IsNullOrEmpty(request.Eqpid))
+                    return BadRequest(new { error = "PN and Eqpid are required." });
 
                 var report = await _ai.AnalyzeSingleTableAsync(
-                    request.Pn, request.Station, request.DateFrom, request.DateTo);
+                    request.Pn, request.Eqpid, request.DateFrom, request.DateTo);
 
-                return Ok(new { report, tableName = $"{request.Pn}_{request.Station}_result" });
+                return Ok(new { report, tableName = $"{request.Pn}_{request.Eqpid}_result_*" });
             }
             catch (HttpRequestException ex)
             {
@@ -289,7 +289,7 @@ namespace ScrewDashboard.Controllers
     public class AiAnalysisRequest
     {
         public string? Pn { get; set; }
-        public string? Station { get; set; }
+        public string? Eqpid { get; set; }
         public string? DateFrom { get; set; }
         public string? DateTo { get; set; }
     }

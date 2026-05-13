@@ -5,7 +5,7 @@
 <!-- ==================== FILTER SECTION ==================== -->
 <div class="card shadow-sm mb-3">
     <div class="card-body py-3">
-        <!-- Row 1: PN, Station, DateFrom, DateTo, Keyword, Search, Clear -->
+        <!-- Row 1: PN, Eqpid, DateFrom, DateTo, Keyword, Search, Clear -->
         <div class="row g-2 align-items-end">
             <div class="col-lg-2 col-md-4">
                 <div class="filter-label"><i class="bi bi-box-seam me-1"></i>PN (Part Number)</div>
@@ -14,9 +14,9 @@
                 </select>
             </div>
             <div class="col-lg-2 col-md-4">
-                <div class="filter-label"><i class="bi bi-hdd-rack me-1"></i>Station</div>
+                <div class="filter-label"><i class="bi bi-hdd-rack me-1"></i>Eqpid</div>
                 <select id="selectStation" class="form-select" style="width:100%" disabled>
-                    <option value="">-- Select Station --</option>
+                    <option value="">-- Select Eqpid --</option>
                 </select>
             </div>
             <div class="col-lg-2 col-md-4">
@@ -29,7 +29,7 @@
             </div>
             <div class="col-lg-2 col-md-4">
                 <div class="filter-label"><i class="bi bi-fonts me-1"></i>Keyword</div>
-                <input type="text" id="keyword" class="form-control" placeholder="dut_id, Fasteningstatus, ERROR_CODE..." />
+                <input type="text" id="keyword" class="form-control" placeholder="dut_id, Status, ERROR_CODE..." />
             </div>
             <div class="col-lg-2 col-md-4 d-flex gap-1">
                 <button id="btnSearch" class="btn btn-primary flex-fill" disabled>
@@ -40,12 +40,12 @@
                 </button>
             </div>
         </div>
-        <!-- Row 2: AI + History + Compare + Quick Stats + Multi-Station + Export -->
+        <!-- Row 2: AI + History + Compare + Quick Stats + Multi-Eqpid + Export -->
         <div class="row g-2 mt-2 d-none" id="exportRow">
             <div class="col-12 d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <!-- Left: Action Buttons -->
                 <div class="d-flex gap-2 flex-wrap">
-                    <button id="btnAiCurrent" class="btn btn-ai-current btn-sm" title="Analyze current PN+Station with AI">
+                    <button id="btnAiCurrent" class="btn btn-ai-current btn-sm" title="Analyze current PN+Eqpid with AI">
                         <i class="bi bi-robot me-1"></i>🔍 AI Current
                     </button>
                     <button id="btnAiAll" class="btn btn-ai-all btn-sm" title="Analyze ALL result tables with AI">
@@ -62,8 +62,8 @@
                     <button id="btnQuickStats" class="btn btn-quickstats btn-sm" title="Quick statistics overview">
                         <i class="bi bi-speedometer2 me-1"></i>📈 Quick Stats
                     </button>
-                    <button id="btnMultiStation" class="btn btn-multistation btn-sm" title="Compare all stations for current PN">
-                        <i class="bi bi-diagram-3 me-1"></i>🔀 Multi-Station
+                    <button id="btnMultiStation" class="btn btn-multistation btn-sm" title="Compare allEqpids for current PN">
+                        <i class="bi bi-diagram-3 me-1"></i>🔀 Multi-Eqpid
                     </button>
                 </div>
                 <!-- Right: Export Buttons -->
@@ -127,6 +127,52 @@
         </div>
     </div>
 
+    <!-- Charts Section -->
+    <div class="card shadow-sm mb-3">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2 py-2">
+            <span class="fw-semibold"><i class="bi bi-bar-chart-line me-1"></i>Charts & Analytics</span>
+            <div class="btn-group btn-group-sm" role="group" id="chartTabs">
+                <button type="button" class="btn btn-outline-primary active" data-chart="ngRate">
+                    <i class="bi bi-pie-chart me-1"></i>Result
+                </button>
+                <button type="button" class="btn btn-outline-primary" data-chart="dailyNg">
+                    <i class="bi bi-bar-chart me-1"></i>Daily Count
+                </button>
+                <button type="button" class="btn btn-outline-primary" data-chart="topErrors">
+                    <i class="bi bi-exclamation-triangle me-1"></i>Top Errors
+                </button>
+                <button type="button" class="btn btn-outline-primary" data-chart="ngDuration">
+                    <i class="bi bi-clock-history me-1"></i>NG Duration
+                </button>
+                <button type="button" class="btn btn-outline-primary" data-chart="hourlyTrend">
+                    <i class="bi bi-graph-up me-1"></i>Hourly Trend
+                </button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="chartDateFilterRow" class="mb-3 d-none">
+                <div class="row g-2 align-items-center">
+                    <div class="col-auto">
+                        <label class="form-label mb-0 fw-semibold small">
+                            <i class="bi bi-calendar3 me-1"></i>Filter by Date:
+                        </label>
+                    </div>
+                    <div class="col-auto">
+                        <select id="chartDateSelect" class="form-select form-select-sm" style="min-width:180px;">
+                            <option value="">All Dates</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-container" style="position:relative; height:400px;">
+                <canvas id="mainChart"></canvas>
+            </div>
+            <div id="noChartData" class="text-center py-5 d-none">
+                <i class="bi bi-bar-chart text-muted" style="font-size:3rem;"></i>
+                <p class="text-muted mt-2">No chart data available.</p>
+            </div>
+        </div>
+    </div>
     <!-- Data Table -->
     <div class="card shadow-sm mb-3">
         <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
@@ -210,7 +256,7 @@
     <div id="multiStationSection" class="d-none mb-3">
         <div class="card shadow-sm">
             <div class="card-header d-flex justify-content-between align-items-center py-2" style="background: linear-gradient(135deg, #d63384 0%, #6f42c1 100%); color: white;">
-                <span class="fw-bold"><i class="bi bi-diagram-3 me-1"></i>🔀 Multi-Station Comparison</span>
+                <span class="fw-bold"><i class="bi bi-diagram-3 me-1"></i>🔀 Multi-Eqpid Comparison</span>
                 <button class="btn btn-sm btn-outline-light" id="btnCloseMultiStation"><i class="bi bi-x-lg"></i></button>
             </div>
             <div class="card-body" id="multiStationContent">
@@ -220,60 +266,14 @@
             </div>
         </div>
     </div>
-
-    <!-- Charts Section -->
-    <div class="card shadow-sm mb-3">
-        <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2 py-2">
-            <span class="fw-semibold"><i class="bi bi-bar-chart-line me-1"></i>Charts & Analytics</span>
-            <div class="btn-group btn-group-sm" role="group" id="chartTabs">
-                <button type="button" class="btn btn-outline-primary active" data-chart="ngRate">
-                    <i class="bi bi-pie-chart me-1"></i>Result
-                </button>
-                <button type="button" class="btn btn-outline-primary" data-chart="dailyNg">
-                    <i class="bi bi-bar-chart me-1"></i>Daily Count
-                </button>
-                <button type="button" class="btn btn-outline-primary" data-chart="topErrors">
-                    <i class="bi bi-exclamation-triangle me-1"></i>Top Errors
-                </button>
-                <button type="button" class="btn btn-outline-primary" data-chart="ngDuration">
-                    <i class="bi bi-clock-history me-1"></i>NG Duration
-                </button>
-                <button type="button" class="btn btn-outline-primary" data-chart="hourlyTrend">
-                    <i class="bi bi-graph-up me-1"></i>Hourly Trend
-                </button>
-            </div>
-        </div>
-        <div class="card-body">
-            <div id="chartDateFilterRow" class="mb-3 d-none">
-                <div class="row g-2 align-items-center">
-                    <div class="col-auto">
-                        <label class="form-label mb-0 fw-semibold small">
-                            <i class="bi bi-calendar3 me-1"></i>Filter by Date:
-                        </label>
-                    </div>
-                    <div class="col-auto">
-                        <select id="chartDateSelect" class="form-select form-select-sm" style="min-width:180px;">
-                            <option value="">All Dates</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-            <div class="chart-container" style="position:relative; height:400px;">
-                <canvas id="mainChart"></canvas>
-            </div>
-            <div id="noChartData" class="text-center py-5 d-none">
-                <i class="bi bi-bar-chart text-muted" style="font-size:3rem;"></i>
-                <p class="text-muted mt-2">No chart data available.</p>
-            </div>
-        </div>
-    </div>
+   
 </div>
 
 <!-- ==================== INITIAL STATE ==================== -->
 <div id="initialState" class="text-center py-5">
     <i class="bi bi-search text-muted" style="font-size:4rem;"></i>
-    <h4 class="text-muted mt-3">Select PN and Station to view data</h4>
-    <p class="text-muted">Choose a Part Number and Station from the dropdowns above, then click Search.</p>
+    <h4 class="text-muted mt-3">Select PN and Eqpid to view data</h4>
+    <p class="text-muted">Choose a Part Number and Eqpid from the dropdowns above, then click Search.</p>
 </div>
 
 <!-- ==================== HISTORY MODAL ==================== -->
@@ -395,7 +395,7 @@
         <div class="modal-content">
             <div class="modal-header" style="background: linear-gradient(135deg, #d63384 0%, #6f42c1 100%); color: white;">
                 <h5 class="modal-title" id="multiStationModalLabel">
-                    <i class="bi bi-diagram-3 me-2"></i>🔀 Multi-Station Comparison
+                    <i class="bi bi-diagram-3 me-2"></i>🔀 Multi-Eqpid Comparison
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>

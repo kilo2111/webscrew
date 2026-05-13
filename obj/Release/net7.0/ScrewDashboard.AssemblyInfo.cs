@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ScrewDashboard")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4fb8f83bf3f1e094ad8f1dad493f91cde1d00eb7")]
 [assembly: System.Reflection.AssemblyProductAttribute("ScrewDashboard")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ScrewDashboard")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

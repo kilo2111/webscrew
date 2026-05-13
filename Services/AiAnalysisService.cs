@@ -25,28 +25,27 @@ namespace ScrewDashboard.Services
         private IDbConnection CreateConnection() => new MySqlConnection(_connectionString);
 
         /// <summary>
-        /// Analyze a single table (current PN + Station) with date filter
+        /// Analyze a single PN+Eqpid with date filter — tự động UNION ALL các bảng monthly
         /// Export data to Excel in-memory → send to AI API → return report text
         /// </summary>
         public async Task<string> AnalyzeSingleTableAsync(
             string pn, string station,
             string? dateFrom = null, string? dateTo = null)
         {
-            var tableName = $"{pn}_{station}_result";
-            var tables = await _db.GetTableNamesAsync();
-            if (!tables.Contains(tableName))
-                return $"Error: Table '{tableName}' not found.";
+            var tables = await _db.GetRelevantTableNamesAsync(pn, station, dateFrom, dateTo);
+            if (tables.Count == 0)
+                return $"Error: No tables found for '{pn}_{station}_result_*' in the selected date range.";
 
-            // Query all data with date filter
-            var rows = await QueryAllRowsAsync(tableName, dateFrom, dateTo);
-            if (rows.Count == 0)
+            var allRows = new List<Dictionary<string, object>>();
+            foreach (var tableName in tables)
+                allRows.AddRange(await QueryAllRowsAsync(tableName, dateFrom, dateTo));
+
+            if (allRows.Count == 0)
                 return "No data found for the selected filters.";
 
-            // Export to Excel in-memory
-            var excelBytes = ExportToExcel(rows, tableName);
-
-            // Send to AI API
-            return await SendToAiApiAsync(excelBytes, $"{tableName}.xlsx");
+            var label = $"{pn}_{station}_result";
+            var excelBytes = ExportToExcel(allRows, label);
+            return await SendToAiApiAsync(excelBytes, $"{label}.xlsx");
         }
 
         /// <summary>
@@ -70,11 +69,11 @@ namespace ScrewDashboard.Services
                     var (pn, station) = _db.ParseTableName(tableName);
                     var rows = await QueryAllRowsAsync(tableName, dateFrom, dateTo);
                     
-                    // Add PN and Station columns to each row for identification
+                    // Add PN and Eqpid columns to each row for identification
                     foreach (var row in rows)
                     {
                         row["_PN"] = pn;
-                        row["_Station"] = station;
+                        row["_Eqpid"] = station;
                         row["_Table"] = tableName;
                     }
                     allRows.AddRange(rows);

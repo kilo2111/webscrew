@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "vyZyRXjbrEo=",
+  "dgSpecHash": "mrrUV5Jl7x8=",
   "success": true,
-  "projectFilePath": "D:\\01. PRJ Vidic\\Tool\\CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\ScrewDashboard.csproj",
+  "projectFilePath": "D:\\01. PRJ Vidic\\Tool\\11. CheckScrew Dashboard\\Web\\ScrewDashboard_v8_DarkMode_Features\\ScrewDashboard.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\22001415\\.nuget\\packages\\closedxml\\0.102.3\\closedxml.0.102.3.nupkg.sha512",
     "C:\\Users\\22001415\\.nuget\\packages\\dapper\\2.1.35\\dapper.2.1.35.nupkg.sha512",
@@ -86,11 +86,7 @@
     "C:\\Users\\22001415\\.nuget\\packages\\system.threading.timer\\4.3.0\\system.threading.timer.4.3.0.nupkg.sha512",
     "C:\\Users\\22001415\\.nuget\\packages\\system.xml.readerwriter\\4.3.0\\system.xml.readerwriter.4.3.0.nupkg.sha512",
     "C:\\Users\\22001415\\.nuget\\packages\\system.xml.xdocument\\4.3.0\\system.xml.xdocument.4.3.0.nupkg.sha512",
-    "C:\\Users\\22001415\\.nuget\\packages\\xlparser\\1.5.2\\xlparser.1.5.2.nupkg.sha512",
-    "C:\\Users\\22001415\\.nuget\\packages\\microsoft.netcore.app.ref\\7.0.20\\microsoft.netcore.app.ref.7.0.20.nupkg.sha512",
-    "C:\\Users\\22001415\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\7.0.20\\microsoft.windowsdesktop.app.ref.7.0.20.nupkg.sha512",
-    "C:\\Users\\22001415\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\7.0.20\\microsoft.aspnetcore.app.ref.7.0.20.nupkg.sha512",
-    "C:\\Users\\22001415\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\7.0.20\\microsoft.netcore.app.host.win-x64.7.0.20.nupkg.sha512"
+    "C:\\Users\\22001415\\.nuget\\packages\\xlparser\\1.5.2\\xlparser.1.5.2.nupkg.sha512"
   ],
   "logs": []
 }

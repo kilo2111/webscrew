@@ -23,7 +23,7 @@
 - Top error code, peak hour, worst/best day
 - Average test duration, active days count
 
-### 🔀 Multi-Station Comparison (NEW)
+### 🔀 Multi-Eqpid Comparison (NEW)
 - Compare ALL stations for the selected PN
 - Table view: Total, OK, NG, NG Rate, Duration, Status
 - Color-coded status badges (Good/Medium/High)
@@ -71,4 +71,4 @@ Open: **http://localhost:5000**
 
 - **MySQL**: `10.169.100.78` / `screw_dashboard` / user: `se`
 - **AI API**: `http://10.162.30.178:5000`
-- **Table format**: `{PN}_{Station}_result`
+- **Table format**: `{PN}_{Eqpid}_result`
